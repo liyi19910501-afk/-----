@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "即刻 → X 分发器",
+  "description": "在即刻网页上一键复制帖子内容到 X (Twitter)",
+  "version": "1.1.0",
+  "permissions": ["downloads"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://web.okjike.com/*",
+        "https://m.okjike.com/*"
+      ],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "即刻 → X 分发器 (Claude 版)",
+  "description": "在即刻一键采集，X 端自动填充文字与图片",
+  "version": "0.1.0",
+  "permissions": ["storage", "downloads", "tabs"],
+  "host_permissions": [
+    "https://web.okjike.com/*",
+    "https://m.okjike.com/*",
+    "https://x.com/*",
+    "https://twitter.com/*",
+    "https://*.ruguoapp.com/*",
+    "https://*.jellow.club/*",
+    "https://cdnv2.ruguoapp.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://web.okjike.com/*", "https://m.okjike.com/*"],
+      "js": ["content-jike.js"],
+      "css": ["styles-jike.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://x.com/*", "https://twitter.com/*"],
+      "js": ["content-x.js"],
+      "css": ["styles-x.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "icons": {
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}

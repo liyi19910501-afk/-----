@@ -1,0 +1,385 @@
+/* ===== 即刻 → X 分发器 (Claude 版) — 即刻端样式 ===== */
+
+.jtx-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #fff;
+  background: linear-gradient(135deg, #1d9bf0 0%, #0d8bd9 100%);
+  border: none;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  opacity: 0;
+  transform: translateY(2px);
+  white-space: nowrap;
+  line-height: 1.4;
+  z-index: 1000;
+}
+
+.jtx-card:hover .jtx-btn,
+.jtx-btn:focus {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.jtx-btn:hover {
+  background: linear-gradient(135deg, #1a8cd8 0%, #0a7cc4 100%);
+  box-shadow: 0 2px 12px rgba(29, 155, 240, 0.4);
+  transform: translateY(-1px) !important;
+}
+
+.jtx-btn:active { transform: scale(0.96) !important; }
+
+.jtx-btn.done {
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  opacity: 1 !important;
+}
+
+.jtx-btn svg { width: 12px; height: 12px; fill: currentColor; }
+
+.jtx-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  padding: 12px 20px;
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  font-size: 14px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  z-index: 99999;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  backdrop-filter: blur(12px);
+  max-width: 400px;
+}
+
+.jtx-toast.show { opacity: 1; transform: translateY(0); }
+
+/* ===== 预览模态 ===== */
+.jtx-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 999998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  animation: jtx-fade-in 0.18s ease;
+}
+
+@keyframes jtx-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.jtx-modal {
+  background: #fff;
+  border-radius: 16px;
+  width: 92%;
+  max-width: 560px;
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: jtx-pop 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes jtx-pop {
+  from { transform: translateY(8px) scale(0.97); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.jtx-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.jtx-modal-header h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #111;
+  margin: 0;
+}
+
+.jtx-modal-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #888;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.jtx-modal-close:hover { background: #f4f4f4; color: #333; }
+
+.jtx-modal-body {
+  padding: 16px 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.jtx-field { margin-bottom: 16px; }
+.jtx-field label {
+  display: block;
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.jtx-modal-text {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 100px;
+  background: #fafafa;
+  color: #111;
+  box-sizing: border-box;
+}
+
+.jtx-modal-text:focus {
+  outline: none;
+  border-color: #1d9bf0;
+  background: #fff;
+}
+
+.jtx-field-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  font-size: 11px;
+  color: #888;
+}
+
+.jtx-char-count.over { color: #ef4444; font-weight: 600; }
+
+.jtx-img-count { color: #888; font-weight: 400; margin-left: 4px; }
+
+.jtx-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.jtx-thumb {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.15s;
+}
+
+.jtx-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.jtx-thumb-x {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 18px;
+  height: 18px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  font-size: 14px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.jtx-thumb:hover { border-color: #ef4444; }
+.jtx-thumb.removed {
+  opacity: 0.35;
+  border-color: #ef4444;
+}
+.jtx-thumb.removed img { filter: grayscale(1); }
+
+.jtx-no-images { font-size: 12px; color: #999; }
+
+.jtx-img-broken {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0f0f0;
+  color: #999;
+  font-size: 28px;
+}
+
+/* 视频缩略图 */
+.jtx-vids {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.jtx-thumb-video { background: #000; }
+.jtx-thumb-video .jtx-play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 22px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+  pointer-events: none;
+}
+
+.jtx-vid-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 12px;
+  background: linear-gradient(135deg, #333, #555);
+}
+
+.jtx-thumb-warn { border-color: #f59e0b; }
+.jtx-thumb-warn::after {
+  content: '!';
+  position: absolute;
+  bottom: 4px;
+  left: 4px;
+  width: 16px;
+  height: 16px;
+  background: #f59e0b;
+  color: #fff;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.jtx-vid-note {
+  font-size: 11px;
+  color: #f59e0b;
+  margin-top: 6px;
+  margin-bottom: 0;
+}
+
+/* 外链列表 */
+.jtx-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.jtx-link-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 8px;
+  background: #f7f7f7;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 400;
+  color: #444;
+  margin: 0;
+}
+
+.jtx-link-row:hover { background: #efefef; }
+
+.jtx-link-row input { width: 14px; height: 14px; margin-top: 2px; flex-shrink: 0; }
+
+.jtx-link-url {
+  word-break: break-all;
+  line-height: 1.4;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 11px;
+}
+
+.jtx-toggles {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  background: #f7f7f7;
+  border-radius: 8px;
+}
+
+.jtx-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #333;
+  cursor: pointer;
+  margin: 0;
+  font-weight: 400;
+}
+
+.jtx-toggle input { width: 16px; height: 16px; cursor: pointer; }
+
+.jtx-modal-footer {
+  display: flex;
+  gap: 8px;
+  padding: 12px 20px;
+  border-top: 1px solid #eee;
+  background: #fff;
+}
+
+.jtx-btn-cancel,
+.jtx-btn-confirm {
+  flex: 1;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+  border: none;
+  transition: all 0.15s;
+}
+
+.jtx-btn-cancel {
+  background: #f0f0f0;
+  color: #333;
+}
+.jtx-btn-cancel:hover { background: #e4e4e4; }
+
+.jtx-btn-confirm {
+  background: linear-gradient(135deg, #1d9bf0 0%, #0d8bd9 100%);
+  color: #fff;
+}
+.jtx-btn-confirm:hover { filter: brightness(1.05); }
+.jtx-btn-confirm:active { filter: brightness(0.95); }

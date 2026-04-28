@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1>即刻 → X 分发器</h1>
+    <p class="subtitle">Claude 版 · v0.1.0</p>
+
+    <div class="section">
+      <label class="row">
+        <span>发送前预览/编辑</span>
+        <input type="checkbox" id="showPreview" checked>
+      </label>
+      <p class="hint">推荐开启：发到 X 之前先弹窗确认，可编辑文字、删图</p>
+    </div>
+
+    <div class="section">
+      <label class="row">
+        <span>X 打开后自动填充</span>
+        <input type="checkbox" id="autoFillOnX" checked>
+      </label>
+      <p class="hint">关闭则使用 intent 链接（短文截断、需手动 Ctrl+V）</p>
+    </div>
+
+    <div class="section">
+      <label class="row">
+        <span>追加原帖链接</span>
+        <input type="checkbox" id="appendSourceLink" checked>
+      </label>
+      <p class="hint">在 X 帖文末尾加上「来自即刻：...」</p>
+    </div>
+
+    <div class="section">
+      <label>自定义后缀（可选）</label>
+      <input type="text" id="customSuffix" placeholder="例如：via @你的即刻">
+    </div>
+
+    <div class="section">
+      <label>图片处理</label>
+      <select id="imageMode">
+        <option value="auto">自动注入到 X（推荐）</option>
+        <option value="download">下载到本地后手动上传</option>
+        <option value="none">不处理图片</option>
+      </select>
+    </div>
+
+    <button id="saveBtn" class="primary">保存设置</button>
+    <p class="status" id="status"></p>
+
+    <details class="help">
+      <summary>不工作？点这里看排查</summary>
+      <ul>
+        <li>确保已登录 X（x.com）</li>
+        <li>即刻刷新一下页面让按钮重新注入</li>
+        <li>图片注入失败可改"下载到本地"模式</li>
+        <li>X 改了页面结构时，请反馈作者更新</li>
+      </ul>
+    </details>
+  </div>
+</body>
+<script src="popup.js"></script>
+</html>
